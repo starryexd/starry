@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starry | Professional Video Editor & Content Creator</title>
+    <!-- Include Tailwind CSS CDN for styling --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind with Custom Colors --><script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-yellow': '#FACC15', 
+                        'secondary-purple': '#A78BFA', 
+                        'dark-bg': '#0D1117', 
+                        'dark-card': '#161B22', 
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts for a modern look (Inter) --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <style>
+        /* BASE STYLES */
+        body {
+            background-color: #0D1117; /* Same as dark-bg */
+            overflow-x: hidden;
+            min-height: 100vh; 
+            position: relative;
+        }
+
+        /* UTILITY STYLES */
+        .neon-glow {
+            text-shadow: 0 0 4px rgba(250, 204, 21, 0.5), 0 0 8px rgba(250, 204, 21, 0.4);
+            transition: all 0.3s ease-out;
+        }
+        .bg-dark-card-blur {
+            background-color: rgba(22, 27, 34, 0.85); 
+            backdrop-filter: blur(5px);
+        }
+        .neon-border {
+            box-shadow: 0 0 15px rgba(250, 204, 21, 0.5);
+        }
+        .styled-header {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #161B22;
+            background-color: #FACC15;
+            border-radius: 0.5rem;
+            box-shadow: 0 0 10px rgba(250, 204, 21, 0.5);
+        }
+        .styled-subheader {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #FACC15;
+            background-color: rgba(167, 139, 250, 0.2);
+            border-radius: 0.375rem;
+        }
+
+        /* HERO TEXT ANIMATION (Kept for instant dynamism) */
+        .hero-text {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: slideIn 1s ease-out forwards;
+            animation-delay: 0.7s; 
+        }
+        @keyframes slideIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SHOOTING STARS ANIMATION (Diagonal Flow) */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%; 
+            transform: rotate(-45deg); 
+            z-index: -1; 
+        }
+        .star {
+            --star-color: #FACC15;
+            --star-tail-length: 6em;
+            --star-tail-height: 2px;
+            --star-width: calc(var(--star-tail-length) / 6);
+            --fall-duration: 9s;
+            --tail-fade-duration: var(--fall-duration);
+            position: absolute;
+            left: 0;
+            top: var(--top-offset); 
+            width: var(--star-tail-length);
+            height: var(--star-tail-height);
+            color: var(--star-color);
+            background: linear-gradient(45deg, currentColor, transparent); 
+            border-radius: 50%;
+            filter: drop-shadow(0 0 6px currentColor);
+            transform: translate3d(104em, 0, 0); 
+            animation: fall var(--fall-duration) var(--fall-delay) linear infinite, 
+                       tail-fade var(--tail-fade-duration) var(--fall-delay) ease-out infinite;
+        }
+        .star::before, .star::after {
+            position: absolute; content: ''; top: 0; left: calc(var(--star-width) / -2);
+            width: var(--star-width); height: 100%;
+            background: linear-gradient(45deg, transparent, currentColor, transparent);
+            border-radius: inherit; animation: blink 2s linear infinite;
+        }
+        .star::before { transform: rotate(45deg); }
+        .star::after { transform: rotate(-45deg); }
+        @keyframes fall { to { transform: translate3d(-30em, 0, 0); } }
+        @keyframes tail-fade { 0%, 50% { width: var(--star-tail-length); opacity: 1; } 70%, 80% { width: 0; opacity: 0.4; } 100% { width: 0; opacity: 0; } }
+        @keyframes blink { 50% { opacity: 0.6; } }
+
+        /* TRANSPILED SASS OUTPUT (Static Star Positioning and Timing) */
+        .star:nth-child(1) { --star-tail-length: 6.95em; --fall-duration: 6.9s; --fall-delay: 5.61s; } .star:nth-child(2) { --star-tail-length: 7.23em; --fall-duration: 9.77s; --fall-delay: 3.51s; } .star:nth-child(3) { --star-tail-length: 6.01em; --fall-duration: 8.82s; --fall-delay: 9.55s; } .star:nth-child(4) { --star-tail-length: 5.37em; --fall-duration: 7.55s; --fall-delay: 1.1s; } .star:nth-child(5) { --star-tail-length: 6.13em; --fall-duration: 10.45s; --fall-delay: 2.15s; } .star:nth-child(6) { --star-tail-length: 6.91em; --fall-duration: 11.23s; --fall-delay: 6.42s; } .star:nth-child(7) { --star-tail-length: 6.64em; --fall-duration: 8.44s; --fall-delay: 1.87s; } .star:nth-child(8) { --star-tail-length: 5.75em; --fall-duration: 9.8s; --fall-delay: 7.15s; } .star:nth-child(9) { --star-tail-length: 5.92em; --fall-duration: 7.27s; --fall-delay: 4.81s; } .star:nth-child(10) { --star-tail-length: 5.23em; --fall-duration: 8.94s; --fall-delay: 8.01s; } .star:nth-child(11) { --star-tail-length: 6.32em; --fall-duration: 6.12s; --fall-delay: 5.4s; } .star:nth-child(12) { --star-tail-length: 7.37em; --fall-duration: 10.63s; --fall-delay: 0.9s; } .star:nth-child(13) { --star-tail-length: 6.68em; --fall-duration: 7.82s; --fall-delay: 3.25s; } .star:nth-child(14) { --star-tail-length: 5.09em; --fall-duration: 11.77s; --fall-delay: 8.64s; } .star:nth-child(15) { --star-tail-length: 6.1em; --fall-duration: 9.3s; --fall-delay: 6.99s; } .star:nth-child(16) { --star-tail-length: 5.88em; --fall-duration: 6.78s; --fall-delay: 4.22s; } .star:nth-child(17) { --star-tail-length: 6.43em; --fall-duration: 10.15s; --fall-delay: 1.55s; } .star:nth-child(18) { --star-tail-length: 7.02em; --fall-duration: 7.9s; --fall-delay: 5.9s; } .star:nth-child(19) { --star-tail-length: 5.51em; --fall-duration: 11.51s; --fall-delay: 9.21s; } .star:nth-child(20) { --star-tail-length: 6.25em; --fall-duration: 6.4s; --fall-delay: 0.5s; } .star:nth-child(21) { --star-tail-length: 7.41em; --fall-duration: 8.11s; --fall-delay: 7.7s; } .star:nth-child(22) { --star-tail-length: 5.68em; --fall-duration: 10.9s; --fall-delay: 2.8s; } .star:nth-child(23) { --star-tail-length: 6.07em; --fall-duration: 7.35s; --fall-delay: 6.1s; } .star:nth-child(24) { --star-tail-length: 6.55em; --fall-duration: 9.99s; --fall-delay: 3.99s; } .star:nth-child(25) { --star-tail-length: 7.18em; --fall-duration: 6.6s; --fall-delay: 9.89s; } .star:nth-child(26) { --star-tail-length: 5.3em; --fall-duration: 11.37s; --fall-delay: 1.25s; } .star:nth-child(27) { --star-tail-length: 6.81em; --fall-duration: 8.56s; --fall-delay: 8.8s; } .star:nth-child(28) { --star-tail-length: 5.45em; --fall-duration: 9.15s; --fall-delay: 5.1s; } .star:nth-child(29) { --star-tail-length: 6.2em; --fall-duration: 6.28s; --fall-delay: 2.45s; } .star:nth-child(30) { --star-tail-length: 7.08em; --fall-duration: 10.77s; --fall-delay: 7.4s; } .star:nth-child(31) { --star-tail-length: 5.98em; --fall-duration: 7.03s; --fall-delay: 4.6s; } .star:nth-child(32) { --star-tail-length: 6.47em; --fall-duration: 11.89s; --fall-delay: 0.77s; } .star:nth-child(33) { --star-tail-length: 7.29em; --fall-duration: 8.25s; --fall-delay: 6.66s; } .star:nth-child(34) { --star-tail-length: 5.19em; --fall-duration: 9.55s; --fall-delay: 3.11s; } .star:nth-child(35) { --star-tail-length: 6.74em; --fall-duration: 6.9s; --fall-delay: 9.7s; } .star:nth-child(36) { --star-tail-length: 5.61em; --fall-duration: 10.55s; --fall-delay: 2.3s; } .star:nth-child(37) { --star-tail-length: 6.39em; --fall-duration: 7.7s; --fall-delay: 5.75s; } .star:nth-child(38) { --star-tail-length: 7.07em; --fall-duration: 11.11s; --fall-delay: 9.4s; } .star:nth-child(39) { --star-tail-length: 5.81em; --fall-duration: 6.3s; --fall-delay: 4.45s; } .star:nth-child(40) { --star-tail-length: 6.5em; --fall-duration: 8.7s; --fall-delay: 1.6s; } .star:nth-child(41) { --star-tail-length: 7.15em; --fall-duration: 10.25s; --fall-delay: 8.4s; } .star:nth-child(42) { --star-tail-length: 5.4em; --fall-duration: 7.4s; --fall-delay: 6.8s; } .star:nth-child(43) { --star-tail-length: 6.18em; --fall-duration: 11.45s; --fall-delay: 3.7s; } .star:nth-child(44) { --star-tail-length: 7.3em; --fall-duration: 6.5s; --fall-delay: 0.99s; } .star:nth-child(45) { --star-tail-length: 5.5em; --fall-duration: 8.3s; --fall-delay: 7.9s; } .star:nth-child(46) { --star-tail-length: 6.05em; --fall-duration: 10.8s; --fall-delay: 5.3s; } .star:nth-child(47) { --star-tail-length: 6.6em; --fall-duration: 7.1s; --fall-delay: 2.6s; } .star:nth-child(48) { --star-tail-length: 5.25em; --fall-duration: 9.6s; --fall-delay: 9.9s; } .star:nth-child(49) { --star-tail-length: 7.0em; --fall-duration: 6.8s; --fall-delay: 1.15s; } .star:nth-child(50) { --star-tail-length: 6.4em; --fall-duration: 11.0s; --fall-delay: 8.2s; }
+        
+        /* ---------- REPLACED: Smooth JS-driven horizontal scroll CSS (minimal & non-invasive) ---------- */
+        /* container hides overflow */
+        .scrolling-container {
+            overflow: hidden;
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        /* the track holds items; JS will animate transform in px for pixel-perfect smoothness */
+        .scrolling-track, .scrolling-content {
+            display: flex;
+            gap: 1rem;
+            align-items: stretch;
+            width: max-content;
+            will-change: transform;
+            transform: translateZ(0); /* GPU layer */
+        }
+
+        /* ensure items keep fixed width so clone matches perfectly */
+        .project-card-item, .project-card {
+            flex: 0 0 300px; /* adjust card width if you want (300px is a friendly default) */
+            min-width: 220px;
+            max-width: 360px;
+        }
+
+        /* placeholders keep same look */
+        .video-placeholder {
+            position: relative;
+            height: 420px; /* keep your existing height preference */
+            overflow: hidden;
+            border-radius: 10px;
+            background: #111827;
+        }
+
+        .video-placeholder video,
+        .video-placeholder img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 8px;
+        }
+
+        /* BA crossfade kept but simplified and class-based (non-nth-child) */
+        .ba {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        .ba img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity .6s ease;
+            border-radius: 8px;
+        }
+        .ba .before { opacity: 1; }
+        .ba .after  { opacity: 0; }
+        @keyframes baCycle {
+            0%   { opacity: 1; }
+            40%  { opacity: 1; }
+            50%  { opacity: 0; }
+            90%  { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .ba .before { animation: baCycle 6s infinite; }
+        .ba .after  { animation: baCycle 6s infinite reverse; }
+
+        /* small responsive tweaks keep original feel */
+        @media (max-width: 880px) {
+            .project-card-item, .project-card { flex: 0 0 48%; }
+            .video-placeholder { height: 320px; }
+        }
+        @media (max-width: 480px) {
+            .project-card-item, .project-card { flex: 0 0 88%; }
+        }
+        
+        /* New: Achievement Card Styles (kept from original unchanged) */
+        .achievement-card {
+            background-color: #1F2937; /* Darker background for contrast */
+            border: 1px solid rgba(250, 204, 21, 0.3); /* Yellow border */
+            border-radius: 0.75rem;
+            padding: 1rem;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .achievement-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(250, 204, 21, 0.2);
+        } 
+        .achievement-card img {
+            margin: 0 auto 0.5rem;
+            width: 100px; /* Set image size */
+            height: 100px;
+            object-fit: contain; /* Ensure logo looks good */
+        }
+        
+        /* Video and image styling within the showcase kept (non-clashing) */
+        .video-placeholder video, 
+        .video-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            border-radius: 0.5rem;
+            /* Ensure images stack correctly for B/A animation */
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 0.5s ease-in-out; /* Fade transition time */
+        }
+         #video-loader {
+      background-color: #0D1117;
+      transition: opacity 450ms ease, visibility 450ms ease;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    #video-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #video-loader video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      max-height: 100vh;
+    }
+
+    @media (max-width: 640px) {
+      #video-loader video { object-position: center top; }
+    }
+
+    #skip-loader:hover { 
+      transform: translateY(-1px); 
+      transition: transform 120ms ease; 
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #video-loader, 
+      #video-loader video {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+/* Loader visible state */
+#video-loader {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+  will-change: opacity, visibility;
+}
+
+/* Fade-out class */
+#video-loader.fade-out {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Ensure nothing else forces no-transition */
+@media (prefers-reduced-motion: reduce) {
+  #video-loader,
+  #video-loader.fade-out {
+    transition: none !important;
+  }
+}
+
+.about-text {
+    text-align: justify;
+    text-justify: inter-word;
+}
+/* ---------- Optimized loader & lightweight galaxy (GPU-friendly) ----------
+   Paste this at the VERY BOTTOM of your existing <style> block so it
+   overrides earlier rules. It avoids costly filters and animates only
+   transform/opacity (GPU-friendly) to reduce shuttering.
+   ------------------------------------------------------------------------- */
+
+#video-loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999999 !important;
+  background: #000; /* solid black behind loader */
+  pointer-events: auto;
+  overflow: hidden;
+}
+
+/* video sizing */
+#loader-video-wrapper {
+  width: 90%;
+  max-width: 420px; /* increase if you want larger */
+  margin: 0 auto;
+}
+#loader-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #000;
+  will-change: opacity; /* cheap property hint */
+}
+
+/* lightweight galaxy: no filters, transform-only animation (GPU) */
+.galaxy-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0; /* behind video (#video-content should be z-10) */
+  pointer-events: none;
+  background:
+    radial-gradient(900px 450px at 14% 22%, rgba(167,139,250,0.18), transparent 12%),
+    radial-gradient(700px 350px at 78% 78%, rgba(250,204,21,0.12), transparent 12%),
+    linear-gradient(180deg, rgba(0,0,0,1), rgba(0,0,0,1));
+  background-blend-mode: screen, screen, normal;
+  opacity: 1;
+  transform-origin: center;
+  will-change: transform, opacity;
+  transform: translate3d(0,0,0) scale(1); /* idle */
+}
+
+/* subtle twinkles (opacity only) */
+.galaxy-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  box-shadow:
+    20vw 12vh 0 0 rgba(255,255,255,0.10),
+    34vw 28vh 0 0 rgba(255,255,255,0.07),
+    8vw 60vh 0 0 rgba(255,255,255,0.05);
+  opacity: 0.9;
+  will-change: opacity;
+  transition: opacity 1.2s linear;
+}
+
+/* GPU-friendly transform animation (applied by JS when video plays) */
+.galaxy-bg.is-active {
+  animation: galaxy-transform 16s linear infinite;
+}
+@keyframes galaxy-transform {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-1.4%, 0.8%, 0) scale(1.01); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+.galaxy-bg.is-active::after {
+  animation: twinkle-opacity 5.6s ease-in-out infinite;
+}
+@keyframes twinkle-opacity {
+  0%   { opacity: 0.9; }
+  50%  { opacity: 0.45; }
+  100% { opacity: 0.9; }
+}
+
+/* fade-out (loader disappearing) */
+#video-loader.fade-out { opacity: 0; transition: opacity .8s ease-in-out; }
+#video-loader.fade-out .galaxy-bg { opacity: 0; transition: opacity .8s ease-in-out; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .galaxy-bg, .galaxy-bg::after { animation: none !important; transition: none !important; transform: none !important; }
+}
+.loader-footer {
+  z-index: 2000;
+}
+/* ===== loader visibility fixes (paste at bottom of your <style>) ===== */
+
+#video-loader { background: #000 !important; z-index: 999999 !important; }
+
+/* ensure video content stacking is below footer */
+#video-content { position: relative; z-index: 20; }
+
+/* loader footer */
+.loader-footer {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  z-index: 99999999 !important; /* guarantee visibility above everything */
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* small responsive tweak */
+@media (max-width: 480px) {
+  .loader-footer { bottom: 1.25rem; }
+  .loader-footer .inline-block { padding: .35rem .75rem; font-size: 0.95rem; }
+}
+
+/* Debug helper (temporary) — uncomment to visually confirm it's present:
+.loader-footer { outline: 2px solid lime; }
+*/
+
+</style>
+    <script>
+        // JS is now clean, relying on CSS for all visual effects.
+    </script>
+</head>
+
+<body class="bg-dark-bg text-gray-100 font-sans antialiased overflow-x-hidden">
+<!-- ============ VIDEO LOADING OVERLAY (REPLACEMENT BLOCK) ============ -->
+<div id="video-loader" class="fixed inset-0 z-[999999] flex items-center justify-center bg-black">
+  <div class="galaxy-bg"></div>
+
+  <div id="video-content" class="relative z-20">
+    <div id="loader-video-wrapper">
+      <video id="loader-video" playsinline muted preload="auto" poster="loader-poster.jpg">
+        <source src="loader.webm" type="video/webm">
+        <source src="loader.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+    <!-- FIXED Footer Label -->
+   <!-- loader footer label — inside #video-loader -->
+  <div id="loader-footer" class="absolute bottom-8 left-0 right-0 z-50 pointer-events-none text-center">
+  <div class="inline-block bg-black/40 px-4 py-1 rounded-lg text-primary-yellow font-bold neon-glow">
+    STARRY_EXD
+  </div>
+    </div>
+</div>
+<!-- ====================== END video loader ====================== -->
+
+
+
+    <!-- NEW ANIMATED BACKGROUND LAYER (SHOOTING STARS) --><div class="stars">
+      <div class="star" style="--top-offset: 4.54vh;"></div>
+      <div class="star" style="--top-offset: 9.38vh;"></div>
+      <div class="star" style="--top-offset: 65.52vh;"></div>
+      <div class="star" style="--top-offset: 14.12vh;"></div>
+      <div class="star" style="--top-offset: 23.36vh;"></div>
+      <div class="star" style="--top-offset: 44.25vh;"></div>
+      <div class="star" style="--top-offset: 86.88vh;"></div>
+      <div class="star" style="--top-offset: 68.64vh;"></div>
+      <div class="star" style="--top-offset: 4.88vh;"></div>
+      <div class="star" style="--top-offset: 75.64vh;"></div>
+      <div class="star" style="--top-offset: 33.15vh;"></div>
+      <div class="star" style="--top-offset: 91.24vh;"></div>
+      <div class="star" style="--top-offset: 58.71vh;"></div>
+      <div class="star" style="--top-offset: 28.99vh;"></div>
+      <div class="star" style="--top-offset: 19.34vh;"></div>
+      <div class="star" style="--top-offset: 81.33vh;"></div>
+      <div class="star" style="--top-offset: 39.46vh;"></div>
+      <div class="star" style="--top-offset: 72.82vh;"></div>
+      <div class="star" style="--top-offset: 53.07vh;"></div>
+      <div class="star" style="--top-offset: 97.4vh;"></div>
+      <div class="star" style="--top-offset: 12.06vh;"></div>
+      <div class="star" style="--top-offset: 30.65vh;"></div>
+      <div class="star" style="--top-offset: 47.92vh;"></div>
+      <div class="star" style="--top-offset: 89.28vh;"></div>
+      <div class="star" style="--top-offset: 2.14vh;"></div>
+      <div class="star" style="--top-offset: 61.85vh;"></div>
+      <div class="star" style="--top-offset: 42.12vh;"></div>
+      <div class="star" style="--top-offset: 78.96vh;"></div>
+      <div class="star" style="--top-offset: 25.01vh;"></div>
+      <div class="star" style="--top-offset: 56.45vh;"></div>
+      <div class="star" style="--top-offset: 94.77vh;"></div>
+      <div class="star" style="--top-offset: 15.68vh;"></div>
+      <div class="star" style="--top-offset: 35.83vh;"></div>
+      <div class="star" style="--top-offset: 51.5vh;"></div>
+      <div class="star" style="--top-offset: 84.11vh;"></div>
+      <div class="star" style="--top-offset: 21.05vh;"></div>
+      <div class="star" style="--top-offset: 63.95vh;"></div>
+      <div class="star" style="--top-offset: 70.3vh;"></div>
+      <div class="star" style="--top-offset: 49.8vh;"></div>
+      <div class="star" style="--top-offset: 9.99vh;"></div>
+      <div class="star" style="--top-offset: 77.25vh;"></div>
+      <div class="star" style="--top-offset: 37.5vh;"></div>
+      <div class="star" style="--top-offset: 99.8vh;"></div>
+      <div class="star" style="--top-offset: 29.5vh;"></div>
+      <div class="star" style="--top-offset: 67.2vh;"></div>
+      <div class="star" style="--top-offset: 46.1vh;"></div>
+      <div class="star" style="--top-offset: 82.5vh;"></div>
+      <div class="star" style="--top-offset: 73.1vh;"></div>
+      <div class="star" style="--top-offset: 18.9vh;"></div>
+      <div class="star" style="--top-offset: 54.7vh;"></div>
+    </div>
+
+    <!-- Header & Navigation --><header class="sticky top-0 z-50 bg-dark-bg/90 backdrop-blur-md border-b border-gray-800">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#home" class="text-2xl font-extrabold text-primary-yellow neon-glow tracking-widest">STARRY_EXD</a>
+            <div class="space-x-8 hidden md:flex">
+                <a href="#about" class="text-gray-300 hover:text-primary-yellow transition duration-300">About</a>
+                <a href="#services" class="text-gray-300 hover:text-primary-yellow transition duration-300">Services</a>
+                <a href="#portfolio" class="text-gray-300 hover:text-primary-yellow transition duration-300">Portfolio</a>
+               <a href="#contact"
+   class="text-white transition duration-300 border border-primary-yellow px-4 py-1.5 rounded-full font-bold bg-primary-yellow hover:bg-primary-yellow hover:text-white">
+   Hire Me</a>
+
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 relative z-10">
+        
+        <!-- 1. Hero Section --><section id="home" class="pt-24 pb-16 text-center md:text-left min-h-[80vh] flex items-center">
+            <div class="flex flex-col md:flex-row items-center md:items-start space-y-10 md:space-y-0 md:space-x-12 w-full">
+                <div class="md:w-3/5 hero-text">
+                    <h1 class="text-7xl sm:text-8xl lg:text-9xl font-extrabold leading-tight text-white mb-6">
+                        I'm <span class="neon-glow text-primary-yellow">Starry</span>
+                    </h1>
+                    <p class="text-xl text-gray-400 mb-8 max-w-xl">
+                        Dynamic Video Editor & Content Creator. Transforming raw footage into high-impact visual stories.
+                    </p>
+                    <div class="flex justify-center md:justify-start space-x-6">
+                        
+                    </div>
+                </div>
+                <!-- Dynamic Profile Placeholder with Neon Border --><div class="md:w-2/5 flex justify-center md:justify-end">
+                    <div class="w-72 h-72 md:w-96 md:h-96 bg-gray-900 rounded-full flex items-center justify-center border-4 border-primary-yellow neon-border overflow-hidden transition duration-500 transform hover:rotate-3">
+                        <!-- INSERTED PROFILE IMAGE -->
+                        <img 
+                            src="profile.jpg" 
+                            alt="Koshy's Profile Picture - STARRY edits"
+                            class="w-full h-full object-cover rounded-full"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Portfolio Section (Auto-Scrolling Showcase) -->
+<section id="portfolio" class="py-10 border-y border-gray-800 -mx-4 sm:-mx-6 lg:-mx-8">
+    <h2 class="text-4xl font-extrabold text-white mb-8 px-4 sm:px-6 lg:px-8">
+        Recent <span class="neon-glow text-primary-yellow">Works</span>
+    </h2>
+    
+    <div class="scrolling-container">
+        <div class="scrolling-content">
+            
+            <!-- REEL / PROJECT SET 1 (4 Unique Items: 3 Edits + 1 Design) -->
+            <!-- EDIT 1: CapCut Masterpiece (Video) -->
+            <div class="project-card-item">
+                <a href="https://youtube.com/shorts/w1IbFc66B20?si=oEuS4Q4R5IHzKnfI" target="_blank"
+                 class="block bg-dark-card-blur p-4 rounded-xl shadow-2xl border border-secondary-purple/30 transition duration-300 hover:shadow-2xl hover:shadow-primary-yellow/20">
+                    <div class="video-placeholder bg-gray-700 flex items-center justify-center rounded-lg mb-3 border border-gray-600 overflow-hidden">
+                        <video src="v1.mp4" 
+                            autoplay loop muted playsinline preload="metadata"
+                            poster="v1-poster.jpg"
+                            class="w-full h-full object-cover rounded-lg">
+                        </video>
+                    </div>
+                </a>
+            </div>
+
+            <!-- EDIT 2: Alight Motion (Video) -->
+            <div class="project-card-item">
+                <a href="https://youtube.com/shorts/7_Vct2ZXtJo?si=pyV0qieW2IafST9R" target="_blank"
+                class="block bg-dark-card-blur p-4 rounded-xl shadow-2xl border border-secondary-purple/30 transition duration-300 hover:shadow-2xl hover:shadow-primary-yellow/20">
+                    <div class="video-placeholder bg-gray-700 flex items-center justify-center rounded-lg mb-3 border border-gray-600 overflow-hidden">
+                        <video src="v2.mp4"
+                            autoplay loop muted playsinline preload="metadata"
+                            poster="v2-poster.jpg"
+                            class="w-full h-full object-cover rounded-lg">
+                        </video>
+                    </div>
+                </a>
+            </div>
+
+            <!-- EDIT 3: Viral Short (Video) -->
+            <div class="project-card-item">
+                <a href="https://youtube.com/shorts/KHhuMhFeDVs?si=RzBLnUgbKLl-LUeP" target="_blank"
+                class="block bg-dark-card-blur p-4 rounded-xl shadow-2xl border border-secondary-purple/30 transition duration-300 hover:shadow-2xl hover:shadow-primary-yellow/20">
+                    <div class="video-placeholder bg-gray-700 flex items-center justify-center rounded-lg mb-3 border border-gray-600 overflow-hidden">
+                        <video src="v3.mp4"
+                            autoplay loop muted playsinline preload="metadata"
+                            poster="v3-poster.jpg"
+                            class="w-full h-full object-cover rounded-lg">
+                        </video>
+                    </div>
+                </a>
+            </div>
+
+            <!-- DESIGN 1: Profile Design (Before/After Image) -->
+            <div class="project-card-item">
+                <a href="ab.jpg"target="_blank" class="block bg-dark-card-blur p-4 rounded-xl shadow-2xl border border-secondary-purple/30 transition duration-300 hover:shadow-2xl hover:shadow-primary-yellow/20">
+                    <div class="video-placeholder flex items-center justify-center rounded-lg mb-3 border border-gray-600 overflow-hidden relative group">
+                        <div class="ba" style="width:100%;height:100%;">
+                          <img src="before.jpg" alt="Before Profile Design" class="before w-full h-full object-cover rounded-lg" />
+                          <img src="after.jpg" alt="After Profile Design" class="after w-full h-full object-cover rounded-lg" />
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+
+        <!-- 3. About Me Section (Moved down to #about) --><section id="about" class="py-20 border-t border-gray-800">
+            <h2 class="text-5xl font-extrabold text-white mb-10 text-center">MY PROFILE</h2>
+            
+            <!-- Combined Content into a single column structure for correct vertical priority -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <!-- Expanded main content column (lg:col-span-3) -->
+                <div class="lg:col-span-3 space-y-8">
+                    
+                    <!-- 1. ABOUT ME (KOSHY) -->
+                    <div class="bg-dark-card-blur p-8 rounded-xl shadow-2xl border border-primary-yellow/30">
+                        <span class="styled-header">About Me</span>
+                        <p class="text-gray-300 text-lg leading-relaxed mb-6 text-justify about-text">
+
+                            I am an experienced editor focused on delivering high-quality, impactful content. My specialty lies in trending, smooth, high-paced transitions, especially in the Skull edits + Phonk style. I am passionate about turning raw footage into captivating stories, whether it's for cinematic projects or viral 30-60 second reels.
+                            <br/><br/>
+                            My content focus spans across Series, Movies and Dramas with expertise in short-form video optimization (30 to 60 sec reels/shorts) to maximize visibility and audience engagement.
+                        </p>
+                    </div>
+
+                    <!-- 2. KEY STATISTICS (Clean Grid Layout) -->
+                    <div class="bg-dark-card-blur p-6 rounded-xl shadow-2xl border border-secondary-purple/30">
+                        <span class="styled-subheader">Key Statistics</span>
+                        <!-- New Grid Layout for Stats -->
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <!-- Stat 1: Subscribers -->
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl font-extrabold text-primary-yellow">60K+</span>
+                                <span class="text-xs text-gray-400 uppercase tracking-wide mt-1">Subscribers</span>
+                            </div>
+                            <!-- Stat 2: Total Views -->
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl font-extrabold text-primary-yellow">100M+</span>
+                                <span class="text-xs text-gray-400 uppercase tracking-wide mt-1">Total Views</span>
+                            </div>
+                            <!-- Stat 3 (New): Most Viewed Short -->
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl font-extrabold text-secondary-purple">9M+</span>
+                                <span class="text-xs text-gray-400 uppercase tracking-wide mt-1">Most Viewed Short</span>
+                            </div>
+                            <!-- Stat 4 (New): Most Viewed Reel -->
+                            <div class="bg-gray-800/50 p-4 rounded-lg border border-gray-700 flex flex-col items-center justify-center text-center">
+                                <span class="text-2xl font-extrabold text-secondary-purple">3M+</span>
+                                <span class="text-xs text-gray-400 uppercase tracking-wide mt-1">Most Viewed Reel</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. WHY CHOOSE ME -->
+                    <div class="bg-dark-card-blur p-8 rounded-xl shadow-2xl border border-primary-yellow/30">
+                        <span class="styled-header">Why Choose Me</span>
+                        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-300 text-lg">
+                            <li class="flex items-center"><svg class="w-5 h-5 text-secondary-purple mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Fast reliable delivery</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-secondary-purple mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Skull edits + phonk style</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-secondary-purple mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Smooth transitions</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-secondary-purple mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Experienced with trending modern styles</li>
+                            <li class="flex items-center"><svg class="w-5 h-5 text-secondary-purple mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="https://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Friendly communications</li>
+                        </ul>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- 4. Services & Skills Section (Achievement Grid Format) --><section id="services" class="py-20 border-t border-gray-800">
+            <h2 class="text-5xl font-extrabold text-white mb-10 text-center">ALL ABOUT EDITING </h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+                
+                <!-- COLUMN 1: Tools & Core Skills (Grid) --><div class="lg:col-span-1 space-y-8">
+                    <div class="bg-dark-card-blur p-6 rounded-xl shadow-2xl border border-secondary-purple/30">
+                        <span class="styled-subheader">Primary Tools</span>
+                        <div class="grid grid-cols-2 gap-3 mt-4">
+                            <!-- Tool Card 1: CapCut --><div class="achievement-card">
+                                <img src="cap.png" alt="CapCut Logo" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">CapCut</p>
+                            </div>
+                            <!-- Tool Card 2: Alight Motion --><div class="achievement-card">
+                                <img src="am.png" alt="Alight Motion Logo" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Alight Motion</p>
+                            </div>
+                            <!-- Tool Card 3: Picsart --><div class="achievement-card">
+                                <img src="pic.png" alt="Picsart Logo" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Picsart</p>
+                            </div>
+                            <!-- Tool Card 4: Hypic --><div class="achievement-card">
+                                <img src="hypiccc (1).png" alt="Hypic Logo" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Hypic</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-dark-card-blur p-6 rounded-xl shadow-2xl border border-secondary-purple/30">
+                        <span class="styled-subheader">Core Skills</span>
+                        <div class="grid grid-cols-2 gap-3 mt-4">
+                            <!-- Skill Card 1: Velocity --><div class="achievement-card">
+                                <img src="velo.png" alt="Velocity Icon" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Velocity Edits</p>
+                            </div>
+                            <!-- Skill Card 2: Phonk/Skull --><div class="achievement-card">
+                                <img src="phonke.png" alt="Phonk/Skull Icon" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Phonk Style</p>
+                            </div>
+                            <!-- Skill Card 3: Promo Editing --><div class="achievement-card">
+                                <img src="promoe.png" alt="Promo Icon" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Promo Editing</p>
+                            </div>
+                            <!-- Skill Card 4: Design/Masking --><div class="achievement-card">
+                                <img src="after.png" alt="Design Icon" class="w-8 h-8 mx-auto mb-2">
+                                <p class="text-sm font-semibold text-white">Profile Design</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2: Content Specialties (Grid) --><div class="lg:col-span-2 bg-dark-card-blur p-8 rounded-xl shadow-2xl border border-primary-yellow/30">
+                    <span class="styled-header">I Can Edit For</span>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-4">
+                        <!-- Service Cards --><div class="achievement-card">
+                            <img src="vlog.png" alt="Travel Vlogs Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Travel Vlogs</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="personal.png" alt="Personal Branding Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Personal Branding</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="mll.png" alt="Music/Lyrics Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Music/Lyrics</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="gaming.png" alt="Gaming Edits Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Gaming Edits</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="aes (1).png" alt="Aesthetic Pages Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Aesthetic Pages</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="fas (1).png" alt="Fashion/Lifestyle Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white -ml-2">Fashion/Lifestyle</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="food.png" alt="Food Bloggers Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Food Vlog</p>
+                        </div>
+                        <div class="achievement-card">
+                            <img src="stranger.jpg" alt="Fan Edits Logo" class="w-8 h-8 mx-auto mb-2">
+                            <p class="text-sm font-semibold text-white">Series/Movies</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact Section (Big Call to Action) --><section id="contact" class="py-20 border-t border-gray-800">
+            <div class="bg-dark-card-blur p-10 lg:p-16 rounded-3xl shadow-2xl border-4 border-primary-yellow/50 neon-border max-w-4xl mx-auto transition duration-500 hover:border-primary-yellow">
+                <h2 class="text-4xl lg:text-5xl font-extrabold text-center mb-4 text-white">
+                    Ready to create something viral?
+                </h2>
+                <p class="text-xl text-gray-400 text-center mb-10">
+                    Let's connect and discuss your vision for short-form video, cinematic trailers or aesthetic edits.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                    <!-- Email Button -->
+                     <a href="mailto:fastestbug19@gmail.com"
+   class="flex items-center justify-center px-6 py-4 bg-primary-yellow text-dark-bg font-black rounded-xl shadow-lg transition duration-300 hover:scale-[1.03] hover:shadow-primary-yellow/40"
+   aria-label="Email Starry"
+   title="Email: fastestbug19@gmail.com">
+  <!-- Envelope SVG (uses currentColor so it matches text color) -->
+  <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="none" xmlns="https://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <path d="M3 8.5L12 13.2L21 8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6" fill="none"/>
+  </svg>
+  <span>EMAIL ME NOW</span>
+</a>
+                    <!-- Instagram Button -->
+                     <a href="https://www.instagram.com/starry_exd"
+   target="_blank" rel="noopener noreferrer"
+   class="flex items-center justify-center px-6 py-4 border-2 border-secondary-purple text-secondary-purple font-bold rounded-xl transition duration-300 hover:bg-secondary-purple/10 hover:text-white"
+   aria-label="Instagram: starry_exd"
+   title="Instagram: @starry_exd">
+  <!-- Instagram SVG (simplified outline, uses currentColor) -->
+  <svg class="w-6 h-6 mr-3" viewBox="0 0 24 24" fill="none" xmlns="https://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    <circle cx="12" cy="12" r="3.2" stroke="currentColor" stroke-width="1.6" fill="none"/>
+    <circle cx="17.8" cy="6.2" r="0.6" fill="currentColor"/>
+  </svg>
+  <span>@starry_exd</span>
+</a>
+                </div>
+
+                <p class="text-center text-gray-500 text-sm">
+                 
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer --><footer <="" class="bg-gray-900 border-t border-gray-800 mt-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center text-gray-400">
+            <p>&copy; 2025 Starry_exd. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===== small JS: clones content exactly + pixel-perfect requestAnimationFrame animator ===== -->
+<!-- REPLACE your existing VIDEO LOADER JS with this block -->
+<!-- REPLACE your existing loader JS with this block -->
+<script>
+(function () {
+  const loader = document.getElementById('video-loader');
+  const video = document.getElementById('loader-video');
+  const galaxy = document.querySelector('.galaxy-bg');
+
+  if (!loader || !video) return;
+
+  // CONFIG
+  const MIN_FLOOR_MS = 5000;    // minimum visible time if metadata not available (5s)
+  const EXTRA_SAFETY_MS = 2000; // extra margin for safety timeout
+  const FADE_MS = 800;          // must match your CSS #video-loader.fade-out transition (0.8s)
+
+  // State
+  let minDisplayMs = MIN_FLOOR_MS;
+  let startedAt = performance.now();
+  let alreadyHidden = false;
+  let playedOnce = false;
+  let safetyTimer = null;
+
+  // Ensure loader blocks page scroll while present
+  document.documentElement.style.overflow = 'hidden';
+  document.body.style.overflow = 'hidden';
+
+  // Ensure the video does not loop and does not autoplay-sound issues
+  try {
+    video.loop = false;     // important: don't loop = prevents double-play feeling
+    video.muted = true;     // keep muted for autoplay permission
+  } catch (e) { /* ignore */ }
+
+  // If metadata available, set minDisplayMs to at least the video duration (ms) or the floor
+  function setMinFromDuration() {
+    try {
+      if (video.duration && !isNaN(video.duration) && video.duration > 0 && isFinite(video.duration)) {
+        // use the video's natural length, but not shorter than MIN_FLOOR_MS
+        minDisplayMs = Math.max(MIN_FLOOR_MS, Math.round(video.duration * 1000));
+      }
+    } catch (e) {}
+  }
+
+  // call if metadata already present
+  if (video.readyState >= 1) setMinFromDuration();
+
+  // update when metadata loads
+  video.addEventListener('loadedmetadata', () => {
+    setMinFromDuration();
+  }, { once: true });
+
+  // Safety fallback: absolutely hide after this much time (video duration + margin)
+  function startSafetyTimer() {
+    clearTimeout(safetyTimer);
+    const safetyMs = minDisplayMs + EXTRA_SAFETY_MS;
+    safetyTimer = setTimeout(() => {
+      // force remove if something stuck
+      doHide('safety');
+    }, safetyMs);
+  }
+  startSafetyTimer();
+
+  // Single hide operation (fade + cleanup)
+  function doHide(reason) {
+    if (alreadyHidden) return;
+    alreadyHidden = true;
+
+    // add fade class (use the CSS you have: #video-loader.fade-out)
+    loader.classList.add('fade-out');
+
+    // wait for fade duration then cleanup DOM + restore scrolling
+    setTimeout(() => {
+      try {
+        // stop video & free sources
+        video.pause();
+        Array.from(video.querySelectorAll('source')).forEach(s => s.remove());
+        video.removeAttribute('src');
+
+        // remove galaxy class if present
+        if (galaxy) galaxy.classList.remove('is-active');
+
+        // restore page scroll
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+
+        // remove loader element entirely
+        loader.remove();
+      } catch (e) {
+        try { loader.remove(); } catch (e) {}
+      }
+      // clear safety timer
+      clearTimeout(safetyTimer);
+    }, FADE_MS + 30);
+  }
+
+  // Decide whether it's ok to hide now (video ended OR autoplay blocked) + min time passed
+  function scheduleHideAfterMin() {
+    const elapsed = Math.max(0, performance.now() - startedAt);
+    const remaining = Math.max(0, minDisplayMs - elapsed);
+    setTimeout(() => {
+      doHide('min-complete');
+    }, remaining);
+  }
+
+  // Try to play the video once. If autoplay blocked, fallback to schedule hide after min
+  function tryPlayOnce() {
+    if (playedOnce) return;
+    playedOnce = true;
+    const p = video.play();
+    if (p && p.catch) {
+      p.catch(() => {
+        // autoplay blocked: treat as "cannot play", still show poster for minDisplayMs then hide
+        scheduleHideAfterMin();
+      });
+    }
+  }
+
+  // When playback actually begins: enable galaxy and schedule the hide (respect minDisplayMs)
+  function onPlaying() {
+    // enable galaxy only for capable devices
+    try {
+      const lowMemory = (navigator.deviceMemory && navigator.deviceMemory < 1.5);
+      const slowNet = (navigator.connection && /2g|slow-2g/.test(navigator.connection.effectiveType || ''));
+      if (!lowMemory && !slowNet && galaxy) galaxy.classList.add('is-active');
+    } catch (e) {}
+
+    // ensure we still respect minimum display time
+    scheduleHideAfterMin();
+
+    // refresh safety timer (duration depends on min)
+    startSafetyTimer();
+  }
+
+  // If the video ends naturally before minDisplayMs, still wait the minimum then hide
+  function onEnded() {
+    scheduleHideAfterMin();
+  }
+
+  // If the video stalls a lot, reduce background CPU usage
+  let waitCount = 0;
+  function onWaiting() {
+    waitCount++;
+    if (waitCount >= 2 && galaxy) galaxy.classList.remove('is-active');
+  }
+
+  // If for some reason the UA reports it's already ended (cached), trigger accordingly
+  function handleCachedEnd() {
+    if (video.readyState >= 4 && video.ended) {
+      // a cached video might already be ended — run same flow as ended
+      onEnded();
+    }
+  }
+
+  // Event wiring (single listeners or guarded)
+  video.addEventListener('playing', function onPlayOnce() {
+    video.removeEventListener('playing', onPlayOnce);
+    onPlaying();
+  });
+
+  video.addEventListener('ended', onEnded);
+  video.addEventListener('waiting', onWaiting);
+
+  // If metadata loaded early, recalc minDisplay
+  video.addEventListener('loadedmetadata', () => {
+    setMinFromDuration();
+    // if cached and already ended, handle it
+    handleCachedEnd();
+  });
+
+  // If canplaythrough fires, we can schedule hide after min (but do not hide immediately)
+  video.addEventListener('canplaythrough', () => {
+    // only schedule hide after min (do not bypass)
+    scheduleHideAfterMin();
+  }, { once: true });
+
+  // If user interacts (click), treat as implicit permission to proceed (still respect min time)
+  window.addEventListener('click', () => {
+    // If autoplay was blocked earlier and user clicked, we can try play again
+    tryPlayOnce();
+  }, { once: true });
+
+  // Start playback attempt
+  tryPlayOnce();
+
+  // If loader removed externally, cleanup timers
+  const observer = new MutationObserver(() => {
+    if (!document.body.contains(loader)) {
+      clearTimeout(safetyTimer);
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // Safety: ensure cleanup on pagehide/unload
+  window.addEventListener('pagehide', () => { doHide('pagehide'); });
+
+})();
+</script>
+<script>
+(function () {
+  const containerSelector = '.scrolling-container';
+  const trackSelector = '.scrolling-content, .scrolling-track';
+  const loaderSelector = '#video-loader';
+
+  const container = document.querySelector(containerSelector);
+  const track = document.querySelector(trackSelector);
+
+  if (!container || !track) {
+    // nothing to do
+    return;
+  }
+
+  // Utility: wait for media (videos & images) inside element to be ready
+  function whenMediaReady(el) {
+    const videos = Array.from(el.querySelectorAll('video'));
+    const imgs = Array.from(el.querySelectorAll('img'));
+    const promises = [];
+
+    videos.forEach(v => {
+      if (v.readyState >= 3) return;
+      promises.push(new Promise(res => {
+        const onLoaded = () => { cleanup(); res(); };
+        const cleanup = () => { v.removeEventListener('loadeddata', onLoaded); v.removeEventListener('error', onLoaded); };
+        v.addEventListener('loadeddata', onLoaded);
+        v.addEventListener('error', onLoaded);
+        setTimeout(() => { cleanup(); res(); }, 3000);
+      }));
+    });
+
+    imgs.forEach(img => {
+      if (img.complete) return;
+      promises.push(new Promise(res => {
+        const onLoad = () => { cleanup(); res(); };
+        const cleanup = () => { img.removeEventListener('load', onLoad); img.removeEventListener('error', onLoad); };
+        img.addEventListener('load', onLoad);
+        img.addEventListener('error', onLoad);
+        setTimeout(() => { cleanup(); res(); }, 3000);
+      }));
+    });
+
+    return Promise.all(promises);
+  }
+
+  // Reusable init logic (cloning + measuring + rAF loop)
+  let rafId = null;
+  let startTime = null;
+  let singleWidth = 0;
+  let paused = false;
+  let durationMs = 16000; // default fallback
+  const baseDurationSeconds = 16;
+
+  function recalcWidths() {
+    // total track width (now contains original + clone)
+    const total = track.scrollWidth;
+    singleWidth = total / 2;
+    const itemCount = Math.max(1, track.querySelectorAll(':scope > *').length / 2);
+    const effectiveBase = Math.max(10, Math.min(28, Math.round(baseDurationSeconds * (itemCount / 4))));
+    durationMs = effectiveBase * 1000;
+  }
+
+  function step(ts) {
+    if (!startTime) startTime = ts;
+    if (paused) {
+      // keep startTime adjusted so animation doesn't jump after unpause
+      startTime += 16;
+      rafId = requestAnimationFrame(step);
+      return;
+    }
+    const elapsed = (ts - startTime) % durationMs;
+    const progress = elapsed / durationMs; // 0..1
+    const shift = Math.round(progress * singleWidth); // px
+    track.style.transform = `translate3d(${-shift}px, 0, 0)`;
+    rafId = requestAnimationFrame(step);
+  }
+
+  function initLoop() {
+    // cancel any running loop
+    if (rafId) cancelAnimationFrame(rafId);
+    // remove any CSS animation interference
+    track.style.animation = 'none';
+    recalcWidths();
+    startTime = null;
+    rafId = requestAnimationFrame(step);
+  }
+
+  // Pause on hover (keep intuitive)
+  container.addEventListener('mouseenter', () => paused = true);
+  container.addEventListener('mouseleave', () => paused = false);
+
+  // Clone content once (if not already doubled)
+  if (!track.dataset.cloned) {
+    track.insertAdjacentHTML('beforeend', track.innerHTML);
+    track.dataset.cloned = 'true';
+  }
+
+  // Wait for media inside track to be ready AND wait for loader to be gone (if present)
+  function waitForStart() {
+    const loader = document.querySelector(loaderSelector);
+    const loaderRemovedPromise = new Promise(res => {
+      if (!loader) return res();
+      // If loader already removed, resolve immediately
+      if (!document.body.contains(loader)) return res();
+      // Observe for removal
+      const obs = new MutationObserver(() => {
+        if (!document.body.contains(loader)) {
+          obs.disconnect();
+          // small delay to allow layout to settle
+          setTimeout(res, 120);
+        }
+      });
+      obs.observe(document.body, { childList: true, subtree: true });
+      // Also set a safety timeout in case it's never removed
+      setTimeout(() => { try { obs.disconnect(); } catch(e){}; res(); }, 10000);
+    });
+
+    return Promise.all([
+      whenMediaReady(track),
+      loaderRemovedPromise
+    ]);
+  }
+
+  // Run initialization after preconditions
+  waitForStart().then(() => {
+    // ensure layout recalculates after any loader fade
+    setTimeout(initLoop, 80);
+    // recalc on resize (debounced)
+    let t;
+    window.addEventListener('resize', () => {
+      clearTimeout(t);
+      t = setTimeout(initLoop, 200);
+    });
+  }).catch(() => {
+    // fallback: init anyway
+    setTimeout(initLoop, 80);
+  });
+
+  // cleanup on pagehide
+  window.addEventListener('pagehide', () => { if (rafId) cancelAnimationFrame(rafId); });
+
+})();
+</script>
+<script>
+(function(){
+  window.addEventListener('load', ()=> {
+    const failed = [];
+    performance.getEntriesByType('resource').forEach(r=>{
+      if (r.initiatorType==='link' || r.initiatorType==='script' || r.initiatorType==='css' || r.initiatorType==='img') {
+        // use transferSize 0 as an indicator of failed/no network sometimes
+        if (r.transferSize === 0 && r.duration < 1) failed.push(r.name);
+      }
+    });
+    // Extra: also check computed style for Tailwind presence
+    const test = getComputedStyle(document.documentElement).getPropertyValue('--tw-ring-offset-width') || '';
+    if (failed.length || !test) {
+      const msg = failed.length ? 'Failed resources: ' + failed.join(', ') : 'Tailwind utilities not detected';
+      console.warn('Loader diagnostic:', msg);
+      const b = document.createElement('div');
+      b.style.position='fixed';
+      b.style.top='0';
+      b.style.left='0';
+      b.style.right='0';
+      b.style.background='crimson';
+      b.style.color='white';
+      b.style.padding='8px';
+      b.style.zIndex='2147483647';
+      b.style.fontFamily='sans-serif';
+      b.textContent = 'Resource load problem — open console. ' + msg;
+      document.body.appendChild(b);
+    }
+  });
+})();
+</script>
+</body>
+</html>
